@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>රුකඩ — ශ්‍රී ලාංකේය සාම්ප්‍රදායික රූකඩ කලාව</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Sinhala:wght@300;400;600;700&family=Noto+Sans+Sinhala:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C8922A;
+    --gold-light: #F0C96A;
+    --gold-pale: #FDF4DC;
+    --crimson: #8B1A1A;
+    --crimson-light: #C0392B;
+    --deep: #1A0F05;
+    --ink: #2C1810;
+    --warm-bg: #FAF3E8;
+    --parchment: #F5E8CA;
+    --accent: #4A7C59;
+    --accent-light: #6BAB7A;
+    --text-main: #2C1810;
+    --text-muted: #6B4F3A;
+    --border: rgba(200, 146, 42, 0.3);
+  }
+
+  body {
+    background: var(--warm-bg);
+    color: var(--text-main);
+    font-family: 'Lora', 'Noto Serif Sinhala', Georgia, serif;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    background: var(--deep);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 30%, rgba(200,146,42,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 80% at 20% 50%, rgba(139,26,26,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 80% at 80% 50%, rgba(139,26,26,0.18) 0%, transparent 60%);
+  }
+
+  .hero-ornament {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+  }
+
+  .puppet-silhouette {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 2.5rem;
+  }
+
+  .puppet-silhouette svg {
+    width: 120px;
+    height: 160px;
+    opacity: 0.9;
+    animation: puppet-sway 4s ease-in-out infinite;
+  }
+
+  @keyframes puppet-sway {
+    0%, 100% { transform: rotate(-3deg) translateY(0); }
+    50% { transform: rotate(3deg) translateY(-8px); }
+  }
+
+  .hero-sinhala {
+    font-family: 'Noto Serif Sinhala', serif;
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 2px 20px rgba(200,146,42,0.4);
+  }
+
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: rgba(240,201,106,0.75);
+    margin-top: 0.8rem;
+    letter-spacing: 0.08em;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-divider {
+    width: 200px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 2rem auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-divider::after {
+    content: '◆';
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--deep);
+    color: var(--gold);
+    padding: 0 8px;
+    font-size: 10px;
+  }
+
+  .hero-intro {
+    font-family: 'Noto Sans Sinhala', sans-serif;
+    font-size: clamp(0.95rem, 2vw, 1.15rem);
+    color: rgba(245, 232, 202, 0.85);
+    max-width: 640px;
+    line-height: 2;
+    position: relative;
+    z-index: 1;
+    font-weight: 300;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    color: rgba(200,146,42,0.6);
+    font-size: 12px;
+    font-family: 'Lora', serif;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    animation: fade-bounce 2.5s ease-in-out infinite;
+  }
+
+  @keyframes fade-bounce {
+    0%, 100% { opacity: 0.5; transform: translateX(-50%) translateY(0); }
+    50% { opacity: 1; transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ===== LAYOUT ===== */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  section {
+    padding: 5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  section:last-child { border-bottom: none; }
+
+  /* ===== SECTION HEADERS ===== */
+  .section-label {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+
+  .section-title {
+    font-family: 'Noto Serif Sinhala', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: var(--crimson);
+    line-height: 1.3;
+    margin-bottom: 0.4rem;
+  }
+
+  .section-title-en {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+  }
+
+  .section-line {
+    width: 60px;
+    height: 3px;
+    background: var(--gold);
+    margin-bottom: 2.5rem;
+    border-radius: 2px;
+  }
+
+  /* ===== PROSE ===== */
+  .prose p {
+    font-size: 1.05rem;
+    color: var(--text-main);
+    margin-bottom: 1.4rem;
+    font-family: 'Noto Serif Sinhala', serif;
+    line-height: 2;
+  }
+
+  .prose p:last-child { margin-bottom: 0; }
+
+  .highlight-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.4rem;
+    color: var(--crimson);
+    border-left: 3px solid var(--gold);
+    padding-left: 1.5rem;
+    margin: 2.5rem 0;
+    line-height: 1.6;
+  }
+
+  /* ===== TYPES GRID ===== */
+  .types-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .type-card {
+    background: var(--parchment);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--gold);
+    padding: 1.75rem 1.5rem;
+    border-radius: 2px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .type-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(200,146,42,0.15);
+  }
+
+  .type-icon {
+    font-size: 2rem;
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .type-name {
+    font-family: 'Noto Serif Sinhala', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--crimson);
+    margin-bottom: 0.3rem;
+  }
+
+  .type-name-en {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 0.8rem;
+  }
+
+  .type-desc {
+    font-family: 'Noto Sans Sinhala', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-main);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  /* ===== STEPS ===== */
+  .steps {
+    counter-reset: step;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .step {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background: var(--crimson);
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 12px rgba(139,26,26,0.3);
+  }
+
+  .step-content h3 {
+    font-family: 'Noto Serif Sinhala', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+
+  .step-content p {
+    font-family: 'Noto Sans Sinhala', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.9;
+    font-weight: 300;
+  }
+
+  /* ===== TRADITIONS TABLE ===== */
+  .info-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 2rem;
+    font-family: 'Noto Sans Sinhala', sans-serif;
+    font-size: 0.95rem;
+  }
+
+  .info-table th {
+    background: var(--crimson);
+    color: var(--gold-light);
+    font-family: 'Noto Serif Sinhala', serif;
+    font-weight: 600;
+    padding: 0.9rem 1.2rem;
+    text-align: left;
+    font-size: 0.95rem;
+  }
+
+  .info-table td {
+    padding: 0.85rem 1.2rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-main);
+    line-height: 1.7;
+    vertical-align: top;
+  }
+
+  .info-table tr:nth-child(even) td {
+    background: rgba(200,146,42,0.05);
+  }
+
+  .info-table tr:hover td {
+    background: rgba(200,146,42,0.1);
+  }
+
+  /* ===== GALLERY PLACEHOLDERS ===== */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .gallery-item {
+    aspect-ratio: 3/4;
+    background: var(--parchment);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gallery-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(200,146,42,0.05) 0%, transparent 100%);
+  }
+
+  .gallery-svg {
+    width: 80%;
+    max-width: 120px;
+    margin-bottom: 0.8rem;
+  }
+
+  .gallery-label {
+    font-family: 'Noto Serif Sinhala', serif;
+    font-size: 0.85rem;
+    color: var(--crimson);
+    font-weight: 600;
+  }
+
+  /* ===== QUOTE ===== */
+  .big-quote {
+    background: var(--deep);
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+
+  .big-quote blockquote {
+    font-family: 'Noto Serif Sinhala', serif;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    color: var(--gold-light);
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 2;
+    font-weight: 300;
+  }
+
+  .big-quote cite {
+    display: block;
+    margin-top: 1.5rem;
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: rgba(200,146,42,0.7);
+    letter-spacing: 0.05em;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--ink);
+    color: rgba(245,232,202,0.7);
+    text-align: center;
+    padding: 2.5rem;
+    font-family: 'Lora', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+  }
+
+  footer strong {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* ===== PHOTO GRID ===== */
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .photo-card {
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--ink);
+    border: 1px solid var(--border);
+    aspect-ratio: 4/3;
+  }
+
+  .photo-card.large {
+    grid-column: span 3;
+    aspect-ratio: 16/7;
+  }
+
+  .photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .photo-card:hover img {
+    transform: scale(1.04);
+  }
+
+  .photo-card.img-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--parchment);
+    border: 2px dashed var(--border);
+  }
+
+  .photo-card.img-fallback::before {
+    content: '🎭';
+    font-size: 2.5rem;
+    opacity: 0.4;
+  }
+
+  .photo-card.img-fallback img { display: none; }
+
+  .photo-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(26,15,5,0.85));
+    padding: 1.5rem 1rem 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .photo-title-si {
+    font-family: 'Noto Serif Sinhala', serif;
+    font-size: 0.85rem;
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+
+  .photo-title-en {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.75rem;
+    color: rgba(240,201,106,0.65);
+  }
+
+  /* ===== PLAYS ===== */
+  .plays-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 1rem;
+  }
+
+  .play-item {
+    display: flex;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+
+  .play-item:last-child { border-bottom: none; }
+
+  .play-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: rgba(200,146,42,0.2);
+    line-height: 1;
+    flex-shrink: 0;
+    min-width: 60px;
+    padding-top: 0.2rem;
+  }
+
+  .play-name {
+    font-family: 'Noto Serif Sinhala', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--crimson);
+    margin-bottom: 0.2rem;
+  }
+
+  .play-name-en {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 0.8rem;
+  }
+
+  .play-desc {
+    font-family: 'Noto Sans Sinhala', sans-serif;
+    font-size: 0.92rem;
+    color: var(--text-main);
+    line-height: 1.9;
+    margin-bottom: 0.8rem;
+    font-weight: 300;
+  }
+
+  .play-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .play-tags span {
+    font-family: 'Lora', serif;
+    font-size: 0.72rem;
+    padding: 3px 10px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  /* ===== ARTISTS ===== */
+  .artists-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+
+  .artist-card {
+    background: var(--warm-bg);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    border-radius: 2px;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .artist-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--crimson);
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .artist-info h3 {
+    font-family: 'Noto Serif Sinhala', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.2rem;
+  }
+
+  .artist-role {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.78rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .artist-bio {
+    font-family: 'Noto Sans Sinhala', sans-serif;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  /* ===== VENUES ===== */
+  .venues-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+
+  .venue-card {
+    background: var(--parchment);
+    border: 1px solid var(--border);
+    border-bottom: 3px solid var(--crimson);
+    padding: 1.5rem 1.25rem;
+    border-radius: 2px;
+  }
+
+  .venue-icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .venue-card h3 {
+    font-family: 'Noto Serif Sinhala', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.2rem;
+  }
+
+  .venue-loc {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.78rem;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+
+  .venue-desc {
+    font-family: 'Noto Sans Sinhala', sans-serif;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  @media (max-width: 600px) {
+    .photo-grid { grid-template-columns: repeat(2, 1fr); }
+    .photo-card.large { grid-column: span 2; aspect-ratio: 16/9; }
+    .play-item { flex-direction: column; gap: 0.5rem; }
+    .play-number { font-size: 1.5rem; min-width: auto; }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 600px) {
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+    .step { flex-direction: column; gap: 0.8rem; }
+    .info-table { font-size: 0.85rem; }
+    .info-table th, .info-table td { padding: 0.6rem 0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-ornament"></div>
+
+  <div class="puppet-silhouette">
+    <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <!-- strings -->
+      <line x1="30" y1="10" x2="60" y2="45" stroke="#C8922A" stroke-width="1.5" opacity="0.7"/>
+      <line x1="90" y1="10" x2="60" y2="45" stroke="#C8922A" stroke-width="1.5" opacity="0.7"/>
+      <line x1="60" y1="10" x2="60" y2="60" stroke="#C8922A" stroke-width="1.5" opacity="0.7"/>
+      <line x1="40" y1="10" x2="35" y2="90" stroke="#C8922A" stroke-width="1.5" opacity="0.7"/>
+      <line x1="80" y1="10" x2="85" y2="90" stroke="#C8922A" stroke-width="1.5" opacity="0.7"/>
+      <!-- control bar -->
+      <rect x="15" y="5" width="90" height="8" rx="4" fill="#C8922A" opacity="0.9"/>
+      <!-- head -->
+      <circle cx="60" cy="52" r="18" fill="#F0C96A"/>
+      <!-- face details -->
+      <circle cx="54" cy="49" r="2.5" fill="#8B1A1A"/>
+      <circle cx="66" cy="49" r="2.5" fill="#8B1A1A"/>
+      <path d="M52 58 Q60 64 68 58" stroke="#8B1A1A" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      <!-- crown -->
+      <path d="M42 38 L45 30 L50 36 L55 26 L60 34 L65 26 L70 36 L75 30 L78 38 Z" fill="#C8922A"/>
+      <circle cx="60" cy="26" r="4" fill="#8B1A1A"/>
+      <!-- body -->
+      <rect x="42" y="70" width="36" height="44" rx="4" fill="#8B1A1A"/>
+      <!-- costume pattern -->
+      <circle cx="60" cy="85" r="5" fill="#C8922A" opacity="0.8"/>
+      <circle cx="52" cy="82" r="3" fill="#F0C96A" opacity="0.6"/>
+      <circle cx="68" cy="82" r="3" fill="#F0C96A" opacity="0.6"/>
+      <!-- arms -->
+      <rect x="22" y="72" width="20" height="10" rx="5" fill="#F0C96A" transform="rotate(-20, 32, 77)"/>
+      <rect x="78" y="72" width="20" height="10" rx="5" fill="#F0C96A" transform="rotate(20, 88, 77)"/>
+      <!-- legs -->
+      <rect x="45" y="112" width="12" height="32" rx="6" fill="#F0C96A"/>
+      <rect x="63" y="112" width="12" height="32" rx="6" fill="#F0C96A"/>
+      <!-- feet -->
+      <ellipse cx="51" cy="144" rx="9" ry="5" fill="#C8922A"/>
+      <ellipse cx="69" cy="144" rx="9" ry="5" fill="#C8922A"/>
+    </svg>
+  </div>
+
+  <h1 class="hero-sinhala">රුකඩ</h1>
+  <p class="hero-subtitle">The Ancient Puppet Theatre of Sri Lanka</p>
+
+  <div class="hero-divider"></div>
+
+  <p class="hero-intro">
+    ශ්‍රී ලාංකේය සංස්කෘතියේ ගැඹුරු දිය ළිඳකින් උපන් රූකඩ කලාව — රජ දරුවන් සිට ගම්වාසී ජනතාව දක්වා සිත් ගත් හිදිස් රංගනයේ ශ්‍රේෂ්ඨ ඓතිහාසික කලාංගයකි.
+  </p>
+
+  <div class="scroll-hint">
+    <span>Scroll to explore</span>
+    <svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M1 1l7 7 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+  </div>
+</header>
+
+
+<!-- HISTORY -->
+<section>
+  <div class="container">
+    <p class="section-label">ඉතිහාසය</p>
+    <h2 class="section-title">රූකඩ කලාවේ ඉතිහාසය</h2>
+    <p class="section-title-en">History of Rukada Puppetry</p>
+    <div class="section-line"></div>
+
+    <div class="prose">
+      <p>
+        ශ්‍රී ලංකාවේ රූකඩ කලාවේ ඉතිහාසය වසර දෙදහසකට ද වඩා ඈතට දිව යයි. ජාතකපොත සහ රාමායණ කතා ආශ්‍රිතව ගොඩනැගුනු මෙම කලාව, ආරම්භ වූ හේතු ගැන විශ්වාස කිහිපයක් ඇත. ජනකතාවට අනුව, ලංකාවේ රූකඩ කලාව ඉන්දියාවෙන් ආ කලාකරුවන් විසින් ගෙන ආ බව කියවේ.
+      </p>
+      <p>
+        රූකඩ කලාව ශ්‍රී ලංකාවේ සංස්කෘතිය, ආගම, සහ දේශීය සාහිත්‍ය සමග ගැඹුරු ලෙස බැඳී පවතී. කාන්ද උඩරට, දෙගල්දොරුව, සහ ගම්පොල ප්‍රදේශ රූකඩ කලාවේ ප්‍රබල කේන්ද්‍රස්ථාන ලෙස ඓතිහාසිකව සැලකෙයි.
+      </p>
+
+      <div class="highlight-text">
+        "රූකඩ නාටිකා යනු ජීවිතය ගැනෙන කතා, නූල් මඟින් ජීවමාන කෙරෙන ශිල්ප කලාවකි."
+      </div>
+
+      <p>
+        18 සහ 19 වන සියවස්වල රූකඩ කලාව ශ්‍රී ලාංකිකයන්ගේ ජනප්‍රිය විනෝදාංශය විය. ග්‍රාමීය ශාලාවල, පෙරහැරවල, සහ ජනප්‍රිය උත්සවවල රූකඩ ප්‍රදර්ශන ජනතාව ආකර්ෂණය කළේය. 20 වන සියවසේ මැද භාගය වන විට රූකඩ කලාව ක්‍රමයෙන් ඉදිරිපිට නැති වීමේ ස්ථානයට ළඟා වූ නමුත්, සාංස්කෘතික ස්ථාපිත ආයතන සහ කලාකරු කණ්ඩායම් විසින් ඒ නැවත ජීවත් කිරීමට ශ්‍රමය දරා ඇත.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- TYPES -->
+<section style="background: var(--parchment);">
+  <div class="container">
+    <p class="section-label">වර්ග</p>
+    <h2 class="section-title">රූකඩ වර්ග</h2>
+    <p class="section-title-en">Types of Puppets</p>
+    <div class="section-line"></div>
+
+    <div class="types-grid">
+      <div class="type-card">
+        <span class="type-icon">🧵</span>
+        <p class="type-name">නූල් රූකඩ</p>
+        <p class="type-name-en">String Puppets (Marionettes)</p>
+        <p class="type-desc">ශ්‍රී ලංකාවේ ජනප්‍රිය ම රූකඩ ප්‍රකාරය. ලී කඩු, රෙදි, සහ ස්වභාවික ද්‍රව්‍යවලින් නිමි රූකඩ, ඉහළ සිට නූල් ශිල්ප දරු (Manipulator) ගෙන් ක්‍රියාත්මක කෙරේ.</p>
+      </div>
+
+      <div class="type-card">
+        <span class="type-icon">✋</span>
+        <p class="type-name">අත් රූකඩ</p>
+        <p class="type-name-en">Hand / Glove Puppets</p>
+        <p class="type-desc">කලාකරු අත ඇතුළු කර ක්‍රියාත්මක කරන මෙම රූකඩ, සාමාන්‍යයෙන් රෙදි හෝ ලී ශීර්ෂයකින් නිර්මිතය. දේශීය ජනකතා රංගනය සඳහා ජනප්‍රිය ය.</p>
+      </div>
+
+      <div class="type-card">
+        <span class="type-icon">🪄</span>
+        <p class="type-name">සෙවනැලි රූකඩ</p>
+        <p class="type-name-en">Shadow Puppets</p>
+        <p class="type-desc">ආලෝකය භාවිතා කර, සුදු තිරයක ඒකතල රූප ඇඳ ගෙන නාටිකා රඟ දක්වන ආකාරය. ඉන්දීය සෙවනැලි රූකඩ (Tholu Bommalata) ශෛලියේ ගුණ ශ්‍රී ලාංකික ශෛලියටද ගැනේ.</p>
+      </div>
+
+      <div class="type-card">
+        <span class="type-icon">🪆</span>
+        <p class="type-name">ශරීර රූකඩ</p>
+        <p class="type-name-en">Body / Rod Puppets</p>
+        <p class="type-desc">දඬු (rod) හෝ ශරීරය භාවිතා කර ක්‍රියාත්මක කෙරෙන රූකඩ. ශ්‍රී ලාංකීය ජනප්‍රිය ඓතිහාසික රංගනවල ශෛලියට ළඟ ය.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- MAKING PROCESS -->
+<section>
+  <div class="container">
+    <p class="section-label">නිෂ්පාදනය</p>
+    <h2 class="section-title">රූකඩ සෑදෙන ආකාරය</h2>
+    <p class="section-title-en">The Craft of Making a Puppet</p>
+    <div class="section-line"></div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>ලී කැපීම හා හැඩගැස්වීම</h3>
+          <p>සාම්ප්‍රදායිකව ඇඹුල්, ගනිදා, හෝ දෙල් ලී භාවිතා කෙරේ. ශිල්පියා රූකඩ කොටස් (හිස, ශරීරය, අත්, කකුල්) අත් ලෙස කපා, රෝහල් ශෛලිය (Lathe) භාවිතාද කෙරේ.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>ලා ගෑම හා වර්ණ ගැන්වීම</h3>
+          <p>ලී සිනිඳු කර, ප්‍රාෙකෘතික ද්‍රව්‍ය හෝ ලා (primer) ගා, ස්වාභාවික ඩයි සහ ශිල්ප වර්ණ (craft paints) ගෙන් ලස්සන ජනප්‍රිය මුහුණු ඇඳේ. ඇස්, ළිළි, සහ ගාත්‍ර ශිල්පි ලෙස නිර්මිත ය.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>ඇඳුම් හා ශෘංගාරය</h3>
+          <p>සාම්ප්‍රදායික ශ්‍රී ලාංකීය ඇඳුම් — කෙන්ද, ජාකට, ශිඛරය (crown) — රෙදිකඩ, රන් ද, සිනිඳු රේඛා ශිල්ප ලෙස ආවරණය කෙරේ. සිලෝන් හෙළ ශෛලිය රතු, රන්, නිල් ගොඩේ ප්‍රකාශිත ය.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>නූල් ශ්‍රේෂ්ඨ ශිල්ප</h3>
+          <p>නූල් (strings) රූකඩ ශරීරයේ සෑම ශරීරාංගයක්ම ගෙන, ඉහළ පාලනය කරවල (control bar) සම්බන්ධ කෙරේ. ශිල්ප දරු (manipulator) ව්‍යායාම කිරීමෙන් රූකඩ ස්වභාවිකව ගමන් කරවනු ලබේ.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h3>රංගනය හා කථාන්ය</h3>
+          <p>රූකඩ නාටිකාවල ජාතකපොත කතා, රාමායණ, සහ ජනකතා ශෛලිවල කාව්‍ය (script) රචනා කෙරේ. ශිල්ප දරු, ගායකයන්, සහ ඇසුරු ශිල්ඵ ඒකාබද්ධව රූකඩ නාටිකාව ජීවමාන කෙරෙති.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- TRADITIONS TABLE -->
+<section style="background: var(--parchment);">
+  <div class="container">
+    <p class="section-label">සාම්ප්‍රදායික ගුණ</p>
+    <h2 class="section-title">ප්‍රධාන ලක්ෂණ</h2>
+    <p class="section-title-en">Key Characteristics of Sri Lankan Rukada</p>
+    <div class="section-line"></div>
+
+    <table class="info-table">
+      <thead>
+        <tr>
+          <th>ලක්ෂණය</th>
+          <th>විශේෂාංශය</th>
+          <th>ඉංග්‍රීසි</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>ද්‍රව්‍ය</td>
+          <td>ඇඹුල්, ගනිදා, දෙල් ලී; ස්වාභාවික ඩයි; රේශ</td>
+          <td>Kaduru, Ginidha wood; natural dyes; silk</td>
+        </tr>
+        <tr>
+          <td>ඉරි ගාන (Height)</td>
+          <td>සාමාන්‍යයෙන් අඩි 1–2½ (30–75 cm)</td>
+          <td>1 to 2.5 feet tall typically</td>
+        </tr>
+        <tr>
+          <td>ප්‍රධාන ස්ථාන</td>
+          <td>දෙගල්දොරුව, ගම්පොල, ඇඹේ</td>
+          <td>Degalldoruwa, Gampola, Ambe</td>
+        </tr>
+        <tr>
+          <td>ප්‍රධාන කතා</td>
+          <td>ජාතකපොත, රාමායණ, නල-දමයන්ති</td>
+          <td>Jataka tales, Ramayana, Nala-Damayanthi</td>
+        </tr>
+        <tr>
+          <td>සංගීතය</td>
+          <td>රාවණ හත්ත, බේරා, සෙරෝ, ශංඛ</td>
+          <td>Ravana Hatta, Bera drum, Sero, Conch</td>
+        </tr>
+        <tr>
+          <td>ඇඳුම් ශෛලිය</td>
+          <td>උඩරට, රජකීය, ශ්‍රේෂ්ඨ සාම්ප්‍රදායික</td>
+          <td>Kandyan royal & traditional costume</td>
+        </tr>
+        <tr>
+          <td>ජාතික ඉල්ලීම</td>
+          <td>2018 UNESCO ලේඛනගත කිරීමේ ව්‍යාපෘතිය</td>
+          <td>UNESCO documentation project 2018</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<!-- GALLERY / CHARACTERS -->
+<section>
+  <div class="container">
+    <p class="section-label">චරිත</p>
+    <h2 class="section-title">ජනප්‍රිය රූකඩ චරිත</h2>
+    <p class="section-title-en">Popular Puppet Characters</p>
+    <div class="section-line"></div>
+
+    <div class="gallery">
+      <!-- Raja / King -->
+      <div class="gallery-item">
+        <svg class="gallery-svg" viewBox="0 0 80 110" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="32" r="16" fill="#F0C96A"/>
+          <path d="M24 22 L27 13 L32 20 L37 10 L40 19 L43 10 L48 20 L53 13 L56 22 Z" fill="#8B1A1A"/>
+          <circle cx="40" cy="12" r="4" fill="#C8922A"/>
+          <circle cx="35" cy="29" r="2" fill="#8B1A1A"/>
+          <circle cx="45" cy="29" r="2" fill="#8B1A1A"/>
+          <path d="M34 38 Q40 43 46 38" stroke="#8B1A1A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <rect x="26" y="48" width="28" height="38" rx="3" fill="#8B1A1A"/>
+          <circle cx="40" cy="62" r="5" fill="#C8922A"/>
+          <rect x="14" y="50" width="14" height="8" rx="4" fill="#F0C96A" transform="rotate(-25,21,54)"/>
+          <rect x="52" y="50" width="14" height="8" rx="4" fill="#F0C96A" transform="rotate(25,59,54)"/>
+          <rect x="30" y="84" width="9" height="24" rx="4" fill="#F0C96A"/>
+          <rect x="41" y="84" width="9" height="24" rx="4" fill="#F0C96A"/>
+          <ellipse cx="34.5" cy="108" rx="7" ry="4" fill="#C8922A"/>
+          <ellipse cx="45.5" cy="108" rx="7" ry="4" fill="#C8922A"/>
+        </svg>
+        <p class="gallery-label">රාජ චරිතය<br><span style="font-family:Lora;font-style:italic;font-size:0.75rem;color:var(--text-muted)">The King</span></p>
+      </div>
+
+      <!-- Devi / Goddess -->
+      <div class="gallery-item">
+        <svg class="gallery-svg" viewBox="0 0 80 110" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="30" r="16" fill="#FDEBD0"/>
+          <path d="M24 21 Q40 8 56 21" fill="#C8922A" stroke="none"/>
+          <circle cx="35" cy="27" r="2" fill="#8B1A1A"/>
+          <circle cx="45" cy="27" r="2" fill="#8B1A1A"/>
+          <ellipse cx="40" cy="28" rx="4" ry="2" fill="#F0C96A" opacity="0.6"/>
+          <path d="M34 37 Q40 41 46 37" stroke="#8B1A1A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="40" cy="62" rx="14" ry="26" fill="#4A7C59"/>
+          <ellipse cx="40" cy="54" rx="10" ry="14" fill="#6BAB7A"/>
+          <circle cx="40" cy="55" r="4" fill="#C8922A"/>
+          <rect x="12" y="52" width="15" height="7" rx="3.5" fill="#FDEBD0" transform="rotate(-30,19,55)"/>
+          <rect x="53" y="52" width="15" height="7" rx="3.5" fill="#FDEBD0" transform="rotate(30,61,55)"/>
+          <rect x="32" y="86" width="8" height="22" rx="4" fill="#FDEBD0"/>
+          <rect x="40" y="86" width="8" height="22" rx="4" fill="#FDEBD0"/>
+        </svg>
+        <p class="gallery-label">දේව චරිතය<br><span style="font-family:Lora;font-style:italic;font-size:0.75rem;color:var(--text-muted)">The Goddess</span></p>
+      </div>
+
+      <!-- Veda / Demon -->
+      <div class="gallery-item">
+        <svg class="gallery-svg" viewBox="0 0 80 110" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="32" r="17" fill="#C0392B"/>
+          <path d="M24 24 L28 14 L33 22 M56 24 L52 14 L47 22" stroke="#8B1A1A" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <ellipse cx="34" cy="29" rx="4" ry="3" fill="#2C1810"/>
+          <ellipse cx="46" cy="29" rx="4" ry="3" fill="#2C1810"/>
+          <circle cx="34" cy="29" r="1.5" fill="#F0C96A"/>
+          <circle cx="46" cy="29" r="1.5" fill="#F0C96A"/>
+          <path d="M33 40 L36 36 L40 40 L44 36 L47 40" stroke="#F0C96A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <rect x="26" y="49" width="28" height="38" rx="3" fill="#2C1810"/>
+          <circle cx="40" cy="65" r="5" fill="#C0392B"/>
+          <rect x="13" y="51" width="14" height="8" rx="4" fill="#C0392B" transform="rotate(-20,20,55)"/>
+          <rect x="53" y="51" width="14" height="8" rx="4" fill="#C0392B" transform="rotate(20,60,55)"/>
+          <rect x="30" y="85" width="9" height="24" rx="4" fill="#8B4513"/>
+          <rect x="41" y="85" width="9" height="24" rx="4" fill="#8B4513"/>
+          <ellipse cx="34.5" cy="109" rx="7" ry="4" fill="#2C1810"/>
+          <ellipse cx="45.5" cy="109" rx="7" ry="4" fill="#2C1810"/>
+        </svg>
+        <p class="gallery-label">යක්ෂ චරිතය<br><span style="font-family:Lora;font-style:italic;font-size:0.75rem;color:var(--text-muted)">The Demon</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- PHOTO GALLERY -->
+<section style="background: var(--parchment);">
+  <div class="container">
+    <p class="section-label">ඡායාරූප</p>
+    <h2 class="section-title">රූකඩ ඡායාරූප ගැලරිය</h2>
+    <p class="section-title-en">Photo Gallery</p>
+    <div class="section-line"></div>
+
+    <div class="photo-grid">
+      <div class="photo-card large">
+        <img src="https://natlib.lk/images/rukada/rukada1.jpg"
+             onerror="this.parentElement.classList.add('img-fallback')"
+             alt="ශ්‍රී ලාංකේය රූකඩ — Sri Lanka Rukada puppets">
+        <div class="photo-caption">
+          <span class="photo-title-si">සාම්ප්‍රදායික නූල් රූකඩ</span>
+          <span class="photo-title-en">Traditional String Puppets</span>
+        </div>
+      </div>
+
+      <div class="photo-card">
+        <img src="https://ich.unesco.org/img/photo/thumb/06827-BIG.jpg"
+             onerror="this.parentElement.classList.add('img-fallback')"
+             alt="Rukada Natya UNESCO performance">
+        <div class="photo-caption">
+          <span class="photo-title-si">UNESCO රූකඩ නාටිකාව</span>
+          <span class="photo-title-en">UNESCO Inscribed Rukada Natya</span>
+        </div>
+      </div>
+
+      <div class="photo-card">
+        <img src="https://ich.unesco.org/img/photo/thumb/06829-BIG.jpg"
+             onerror="this.parentElement.classList.add('img-fallback')"
+             alt="Rukada puppeteer performing">
+        <div class="photo-caption">
+          <span class="photo-title-si">රූකඩ ශිල්ප දරු</span>
+          <span class="photo-title-en">Puppeteer at Work</span>
+        </div>
+      </div>
+
+      <div class="photo-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Marionette_Sri_Lanka.jpg/640px-Marionette_Sri_Lanka.jpg"
+             onerror="this.parentElement.classList.add('img-fallback')"
+             alt="Sri Lanka marionette puppet">
+        <div class="photo-caption">
+          <span class="photo-title-si">ලී රූකඩ — කොළඹ කෞතුකාගාරය</span>
+          <span class="photo-title-en">Wooden Puppet — Colombo Museum</span>
+        </div>
+      </div>
+
+      <div class="photo-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Rukada_Sri_Lanka_puppet.jpg/640px-Rukada_Sri_Lanka_puppet.jpg"
+             onerror="this.parentElement.classList.add('img-fallback')"
+             alt="Rukada Sri Lanka colourful puppet">
+        <div class="photo-caption">
+          <span class="photo-title-si">වර්ණවත් ශ්‍රේෂ්ඨ රූකඩ</span>
+          <span class="photo-title-en">Colourful Traditional Puppet</span>
+        </div>
+      </div>
+
+      <div class="photo-card">
+        <img src="https://disco.teak.fi/wp-content/uploads/2013/10/Rukada-3.jpg"
+             onerror="this.parentElement.classList.add('img-fallback')"
+             alt="Old style large Rukada puppet Sri Lanka">
+        <div class="photo-caption">
+          <span class="photo-title-si">ඓතිහාසික රූකඩ — ශ්‍රේෂ්ඨ ඥාන</span>
+          <span class="photo-title-en">Historic Puppet Collection</span>
+        </div>
+      </div>
+    </div>
+
+    <p style="text-align:center; margin-top:1.5rem; font-family:'Lora',serif; font-style:italic; font-size:0.85rem; color:var(--text-muted);">
+      ඡායාරූප: UNESCO, National Library of Sri Lanka, Wikimedia Commons
+    </p>
+  </div>
+</section>
+
+
+<!-- FAMOUS PLAYS -->
+<section>
+  <div class="container">
+    <p class="section-label">ප්‍රසිද්ධ නාටිකා</p>
+    <h2 class="section-title">ජනප්‍රිය රූකඩ නාටිකා</h2>
+    <p class="section-title-en">Famous Rukada Plays</p>
+    <div class="section-line"></div>
+
+    <div class="plays-list">
+
+      <div class="play-item">
+        <div class="play-number">01</div>
+        <div class="play-info">
+          <h3 class="play-name">අහලේපොල නාඩගම</h3>
+          <p class="play-name-en">Ahalepola Nadagama</p>
+          <p class="play-desc">ශ්‍රී ලාංකේය රූකඩ ඉතිහාසයේ ශ්‍රේෂ්ඨතම නාටිකාව. 1870 දී පිලිප්පු සිංහ රචිත මෙය, කඳ්‍ය රාජ පරිවාරයේ (Ahalepola family) ශෝකජනක ඉතිහාසය ගෙන හැර දක්වයි. බ්‍රිතාන්‍ය යටත් විජිත සමයේ ජනතාවට ශ්‍රේෂ්ඨ ජාතික හැඟීම් ජාගෘත කළ කතාවකි. රූකඩ 47 ක් භාවිත කළ Podi Sirina Gurunnanse, Edinburgh කුමරු ඉදිරිපිට රඟ දැක්වූ ඓතිහාසික ප්‍රදර්ශනය ද ප්‍රඛ්‍යාත ය.</p>
+          <div class="play-tags"><span>ඓතිහාසික</span><span>19 වන සියවස</span><span>ජාතික</span></div>
+        </div>
+      </div>
+
+      <div class="play-item">
+        <div class="play-number">02</div>
+        <div class="play-info">
+          <h3 class="play-name">නල දමයන්ති</h3>
+          <p class="play-name-en">Nala Damayanthi</p>
+          <p class="play-desc">මහාභාරතයෙන් ගත් ප්‍රේම කතාව. රජ නල සහ දමයන්ති කුමාරිකාවගේ ද්‍ය‌ූත ජය-පරාජය, ශෝකය, සහ නැවත ඒකමතුවීමේ ප්‍රේමාන්විත කතාව ජනතාව කවදාත් ආකර්ෂණය කළේය. රූකඩ ශිල්පීන් ගේ ප්‍රධාන ස්ථළ නාටිකාවකි.</p>
+          <div class="play-tags"><span>ප්‍රේම</span><span>මහාභාරත</span><span>ශාස්ත්‍රීය</span></div>
+        </div>
+      </div>
+
+      <div class="play-item">
+        <div class="play-number">03</div>
+        <div class="play-info">
+          <h3 class="play-name">ජාතක කතා</h3>
+          <p class="play-name-en">Jataka Stories</p>
+          <p class="play-desc">බෝධිසත්ත්ව ජන්ම කතා ආශ්‍රිත නාටිකා රූකඩ නාට්‍ය ශෛලියේ හදවතයි. වේස්සන්තර ජාතකය, කුස ජාතකය, සහ සත්ව ජාතක කතා, ගම්මාන ශ්‍රේෂ්ඨ ආගමික හා ශිල්ප ශෛලිය සොයා යාමෙහිලා රූකඩ ශිල්ප ශ්‍රේෂ්ඨ ය.</p>
+          <div class="play-tags"><span>බෞද්ධ</span><span>ජාතක</span><span>ශීලාචාර</span></div>
+        </div>
+      </div>
+
+      <div class="play-item">
+        <div class="play-number">04</div>
+        <div class="play-info">
+          <h3 class="play-name">රාමාවතාරය</h3>
+          <p class="play-name-en">Ramavatara (Ramayana)</p>
+          <p class="play-desc">රාම, සීතා, සහ හනුමා ගේ කතාව රූකඩ ශෛලිය ශ්‍රේෂ්ඨ ලෙස ඉදිරිපත් කෙරේ. යුද දර්ශන, ශීතා ලැඳියන්, සහ හනුමා ශිල්ප දරු ජනතා ප්‍රිය ය. ශ්‍රී ලාංකේය රූකඩ ශෛලියේ රාවණා, රාම ශ්‍රේෂ්ඨ ලෙස ශිල්ප ගැනේ.</p>
+          <div class="play-tags"><span>රාමායණ</span><span>ඉන්දියානු</span><span>රජකීය</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- FAMOUS PUPPETEERS -->
+<section style="background: var(--parchment);">
+  <div class="container">
+    <p class="section-label">ශිල්පීන්</p>
+    <h2 class="section-title">ප්‍රසිද්ධ රූකඩ ශිල්පීන්</h2>
+    <p class="section-title-en">Notable Puppeteers</p>
+    <div class="section-line"></div>
+
+    <div class="artists-grid">
+      <div class="artist-card">
+        <div class="artist-avatar">PS</div>
+        <div class="artist-info">
+          <h3>පොඩි සිරිනා ගුරුනන්සේ</h3>
+          <p class="artist-role">Podi Sirina Gurunnanse · 19 වන සියවස</p>
+          <p class="artist-bio">අඹලන්ගොඩ ශ්‍රේෂ්ඨ රූකඩ ශිල්ප ශ්‍රේෂ්ඨයා. 1880 දශකයේ Edinburgh කුමරු ඉදිරිපිට රූකඩ 47 ක් සහිත ශිල්ප ප්‍රදර්ශනය කර රන් පදකම්බියක් සහ රුපියල් 500 ක් ජය ගත්තේය.</p>
+        </div>
+      </div>
+
+      <div class="artist-card">
+        <div class="artist-avatar">SB</div>
+        <div class="artist-info">
+          <h3>සුරාතන් බාලය</h3>
+          <p class="artist-role">Surathan Baalaya · ආරම්භක ශිල්ප</p>
+          <p class="artist-bio">ශ්‍රී ලාංකේය රූකඩ ශිල්ප ශ්‍රේෂ්ඨ ශිල්ප ශ්‍රේෂ්ඨ ශිල්පීන් ලෙස "සුරාතන් බාලය" සහ "පොඩිනේරිස් ගුරුනන්සේ" ශ්‍රේෂ්ඨ ලෙස හඳුනාගැනේ. ශ්‍රී ලාංකේය රූකඩ ශිල්ප ශ්‍රේෂ්ඨ ශිල්ප ආරම්භක ශිල්පීන් ය.</p>
+        </div>
+      </div>
+
+      <div class="artist-card">
+        <div class="artist-avatar">PG</div>
+        <div class="artist-info">
+          <h3>ප්‍රේමීන් ගාන්වාරි</h3>
+          <p class="artist-role">Premin Ganvari · 21 වන සියවස</p>
+          <p class="artist-bio">Goethe-Institut ශ්‍රේෂ්ඨ ශිල්ප ආධාරකයෙන් 2012 ජාෆ්නා උළෙලේ "Re-capturing Premin" ශ්‍රේෂ්ඨ නාටිකාව ඉදිරිපත් කළ නව ශිල්ප ශ්‍රේෂ්ඨ ශිල්ප ශිල්පිනිය.</p>
+        </div>
+      </div>
+
+      <div class="artist-card">
+        <div class="artist-avatar">SD</div>
+        <div class="artist-info">
+          <h3>සුලෝචනා දිසානායක</h3>
+          <p class="artist-role">Sulochana Dissanayake · Power of Play</p>
+          <p class="artist-bio">ඉන්දොනීසිය Wayang Golek ශෛලිය ශ්‍රී ලාංකේය රූකඩ ශෛලිය සමග එකතු කර "Rukada Golek" නව ශ්‍රේෂ්ඨ ශිල්ප නාටිකාව නිර්මාණය කළ නව ශිල්ප ශ්‍රේෂ්ඨ ශිල්ප ශිල්පිනිය.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- WHERE TO SEE -->
+<section>
+  <div class="container">
+    <p class="section-label">නැරඹිය හැකි ස්ථාන</p>
+    <h2 class="section-title">රූකඩ නැරඹිය හැකි ස්ථාන</h2>
+    <p class="section-title-en">Where to See Rukada in Sri Lanka</p>
+    <div class="section-line"></div>
+
+    <div class="venues-grid">
+      <div class="venue-card">
+        <div class="venue-icon">🏛️</div>
+        <h3>රූකඩ කලා කෞතුකාගාරය</h3>
+        <p class="venue-loc">Puppet Art Museum · දෙහිවල, කොළඹ</p>
+        <p class="venue-desc">ශ්‍රී ලාංකේය රූකඩ ඉතිහාසය, ශිල්ප, සහ ශ්‍රේෂ්ඨ රූකඩ නිදර්ශන ගොනු කළ ජාතික කෞතුකාගාරය.</p>
+      </div>
+
+      <div class="venue-card">
+        <div class="venue-icon">🎭</div>
+        <h3>Puppeteers of Lanka</h3>
+        <p class="venue-loc">අඹලන්ගොඩ, දකුණු ශ්‍රී ලංකාව</p>
+        <p class="venue-desc">සජීව රූකඩ ප්‍රදර්ශන, ශිල්ප නිෂ්පාදන ශිල්ප ශ්‍රේෂ්ඨ ශිල්ප ශිල්ප ශ්‍රේෂ්ඨ ගොනු කළ ශ්‍රේෂ්ඨ ශිල්ප ආයතනය.</p>
+      </div>
+
+      <div class="venue-card">
+        <div class="venue-icon">🎪</div>
+        <h3>ශ්‍රී ලංකා ජාතික කෞතුකාගාරය</h3>
+        <p class="venue-loc">National Museum · කොළඹ</p>
+        <p class="venue-desc">ශ්‍රේෂ්ඨ ඓතිහාසික රූකඩ නිදර්ශන, Kandyan ශිල්ප, සහ ශ්‍රී ලාංකීය ජන ශිල්ප ශ්‍රේෂ්ඨ.</p>
+      </div>
+
+      <div class="venue-card">
+        <div class="venue-icon">🌊</div>
+        <h3>Ariyapala Mask Museum</h3>
+        <p class="venue-loc">අඹලන්ගොඩ</p>
+        <p class="venue-desc">රූකඩ සහ ශ්‍රී ලාංකේය වෙස් ශිල්ප (masks) ශ්‍රේෂ්ඨ ශිල්ප ශ්‍රේෂ්ඨ ශිල්ප ශ්‍රේෂ්ඨ ශිල්ප ශ්‍රේෂ්ඨ ශිල්ප ශ්‍රේෂ්ඨ ශිල්ප ශ්‍රේෂ්ඨ ශිල්ප ශ්‍රේෂ්ඨ ශිල්ප ශ්‍රේෂ්ඨ ශිල්ප ශ්‍රේෂ්ඨ ශිල්ප ශ්‍රේෂ්ඨ ශිල්ප ශ්‍රේෂ්ඨ.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- QUOTE -->
+<div class="big-quote">
+  <blockquote>
+    "රූකඩ නූල් ලකෙව් රේඛා මිස නොවේ — ඒ සිත් ස්පර්ශ කරන ජීවිතයේ නූලු ය."
+    <cite>— ශ්‍රී ලාංකේය රූකඩ කලාකරු සාම්ප්‍රදාය</cite>
+  </blockquote>
+</div>
+
+
+<!-- PRESERVATION -->
+<section>
+  <div class="container">
+    <p class="section-label">ආරක්ෂාව</p>
+    <h2 class="section-title">කලාව ආරක්ෂා කිරීම</h2>
+    <p class="section-title-en">Preserving the Art</p>
+    <div class="section-line"></div>
+
+    <div class="prose">
+      <p>
+        21 වන සියවසේ ශ්‍රී ලාංකේය රූකඩ කලාව ජාතික හා ජාත්‍යන්තර අවධානයට ලක්ව ඇත. <strong>ජාතික රූකඩ නාට්‍ය මධ්‍යස්ථානය</strong> (National Puppet Theatre) කොළඹ විශ්වවිද්‍යාලය ආශ්‍රිතව ස්ථාපිත ව, නව ශිල්පීන් පුහුණු කිරීම සහ ප්‍රදර්ශන ස්ථාපිත කිරීම ගනිති.
+      </p>
+      <p>
+        <strong>UNESCO</strong> 2018 ලේඛනගත කිරීමේ ව්‍යාපෘතිය ශ්‍රී ලාංකීය රූකඩ කලාව ලෝකය ඉදිරිපිට ඉදිරිපත් කළේය. ජාත්‍යන්තර රූකඩ ශිල්ප හවුල (UNIMA — Union Internationale de la Marionnette) හරහා ශ්‍රී ලාංකේය ශිල්ප ලෝකයේ රූකඩ කලා ප්‍රජාව සමග සම්බන්ධ ය.
+      </p>
+      <p>
+        ශාලා, ආර්ථික, ස්ථල ප්‍රශ්න, ශිල්ප දරු ජීවනෝපාය ආදී අභියෝග ඇතිව ද, ශ්‍රී ලංකාවේ රූකඩ කලාව ජීවමාන ශිල්ප ස්ව-සිද්ධ දිගු ගමනක් ගෙන යයි — ඉගෙනීමට, රැකීමට, ආදරය කිරීමට ශ්‍රේෂ්ඨ ම සිංහල ජනශිල්ප ඓතිහාසිකත්වයකි.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <p>
+    <strong>රූකඩ — ශ්‍රී ලාංකේය සාම්ප්‍රදායික රූකඩ කලාව</strong><br>
+    <span style="opacity:0.6; font-size:0.8rem; margin-top:0.4rem; display:block;">
+      Sri Lanka's ancient living heritage · Crafted with care
+    </span>
+  </p>
+</footer>
+
+</body>
+</html>
