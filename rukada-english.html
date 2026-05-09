@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rukada — The Traditional Puppet Theatre of Sri Lanka</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C8922A;
+    --gold-light: #F0C96A;
+    --gold-pale: #FDF4DC;
+    --crimson: #8B1A1A;
+    --crimson-light: #C0392B;
+    --deep: #1A0F05;
+    --ink: #2C1810;
+    --warm-bg: #FAF3E8;
+    --parchment: #F5E8CA;
+    --accent: #4A7C59;
+    --accent-light: #6BAB7A;
+    --text-main: #2C1810;
+    --text-muted: #6B4F3A;
+    --border: rgba(200, 146, 42, 0.3);
+  }
+
+  body {
+    background: var(--warm-bg);
+    color: var(--text-main);
+    font-family: 'Lora', Georgia, serif;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    background: var(--deep);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 30%, rgba(200,146,42,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 80% at 20% 50%, rgba(139,26,26,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 80% at 80% 50%, rgba(139,26,26,0.18) 0%, transparent 60%);
+  }
+
+  .hero-ornament {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+  }
+
+  .puppet-silhouette {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 2.5rem;
+  }
+
+  .puppet-silhouette svg {
+    width: 120px;
+    height: 160px;
+    opacity: 0.9;
+    animation: puppet-sway 4s ease-in-out infinite;
+  }
+
+  @keyframes puppet-sway {
+    0%, 100% { transform: rotate(-3deg) translateY(0); }
+    50% { transform: rotate(3deg) translateY(-8px); }
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 2px 20px rgba(200,146,42,0.4);
+  }
+
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: rgba(240,201,106,0.75);
+    margin-top: 0.8rem;
+    letter-spacing: 0.08em;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-divider {
+    width: 200px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 2rem auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-divider::after {
+    content: '◆';
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--deep);
+    color: var(--gold);
+    padding: 0 8px;
+    font-size: 10px;
+  }
+
+  .hero-intro {
+    font-family: 'Lora', serif;
+    font-size: clamp(0.95rem, 2vw, 1.15rem);
+    color: rgba(245, 232, 202, 0.85);
+    max-width: 640px;
+    line-height: 2;
+    position: relative;
+    z-index: 1;
+    font-weight: 400;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    color: rgba(200,146,42,0.6);
+    font-size: 12px;
+    font-family: 'Lora', serif;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    animation: fade-bounce 2.5s ease-in-out infinite;
+  }
+
+  @keyframes fade-bounce {
+    0%, 100% { opacity: 0.5; transform: translateX(-50%) translateY(0); }
+    50% { opacity: 1; transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ===== LAYOUT ===== */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  section {
+    padding: 5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  section:last-child { border-bottom: none; }
+
+  /* ===== SECTION HEADERS ===== */
+  .section-label {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: var(--crimson);
+    line-height: 1.3;
+    margin-bottom: 2rem;
+  }
+
+  .section-line {
+    width: 60px;
+    height: 3px;
+    background: var(--gold);
+    margin-bottom: 2.5rem;
+    border-radius: 2px;
+  }
+
+  /* ===== PROSE ===== */
+  .prose p {
+    font-size: 1.05rem;
+    color: var(--text-main);
+    margin-bottom: 1.4rem;
+    font-family: 'Lora', serif;
+    line-height: 1.9;
+  }
+
+  .prose p:last-child { margin-bottom: 0; }
+
+  .highlight-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.4rem;
+    color: var(--crimson);
+    border-left: 3px solid var(--gold);
+    padding-left: 1.5rem;
+    margin: 2.5rem 0;
+    line-height: 1.6;
+  }
+
+  /* ===== TYPES GRID ===== */
+  .types-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .type-card {
+    background: var(--parchment);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--gold);
+    padding: 1.75rem 1.5rem;
+    border-radius: 2px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .type-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(200,146,42,0.15);
+  }
+
+  .type-icon {
+    font-size: 2rem;
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .type-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--crimson);
+    margin-bottom: 0.2rem;
+  }
+
+  .type-name-si {
+    font-size: 0.85rem;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+    font-style: italic;
+    font-family: 'Lora', serif;
+  }
+
+  .type-desc {
+    font-family: 'Lora', serif;
+    font-size: 0.92rem;
+    color: var(--text-main);
+    line-height: 1.8;
+  }
+
+  /* ===== STEPS ===== */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .step {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background: var(--crimson);
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 12px rgba(139,26,26,0.3);
+  }
+
+  .step-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+
+  .step-content p {
+    font-family: 'Lora', serif;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.9;
+  }
+
+  /* ===== INFO TABLE ===== */
+  .info-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 2rem;
+    font-family: 'Lora', serif;
+    font-size: 0.95rem;
+  }
+
+  .info-table th {
+    background: var(--crimson);
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    padding: 0.9rem 1.2rem;
+    text-align: left;
+    font-size: 0.95rem;
+  }
+
+  .info-table td {
+    padding: 0.85rem 1.2rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-main);
+    line-height: 1.7;
+    vertical-align: top;
+  }
+
+  .info-table tr:nth-child(even) td { background: rgba(200,146,42,0.05); }
+  .info-table tr:hover td { background: rgba(200,146,42,0.1); }
+
+  /* ===== PHOTO GRID ===== */
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .photo-card {
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--ink);
+    border: 1px solid var(--border);
+    aspect-ratio: 4/3;
+  }
+
+  .photo-card.large {
+    grid-column: span 3;
+    aspect-ratio: 16/7;
+  }
+
+  .photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .photo-card:hover img { transform: scale(1.04); }
+
+  .photo-card.img-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--parchment);
+    border: 2px dashed var(--border);
+  }
+
+  .photo-card.img-fallback::before {
+    content: '🎭';
+    font-size: 2.5rem;
+    opacity: 0.4;
+  }
+
+  .photo-card.img-fallback img { display: none; }
+
+  .photo-caption {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(26,15,5,0.85));
+    padding: 1.5rem 1rem 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .photo-title-main {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.88rem;
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+
+  .photo-title-sub {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.75rem;
+    color: rgba(240,201,106,0.65);
+  }
+
+  /* ===== GALLERY CHARACTERS ===== */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .gallery-item {
+    aspect-ratio: 3/4;
+    background: var(--parchment);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gallery-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(200,146,42,0.05) 0%, transparent 100%);
+  }
+
+  .gallery-svg { width: 80%; max-width: 120px; margin-bottom: 0.8rem; }
+
+  .gallery-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.88rem;
+    color: var(--crimson);
+    font-weight: 600;
+  }
+
+  /* ===== PLAYS ===== */
+  .plays-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 1rem;
+  }
+
+  .play-item {
+    display: flex;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+
+  .play-item:last-child { border-bottom: none; }
+
+  .play-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: rgba(200,146,42,0.2);
+    line-height: 1;
+    flex-shrink: 0;
+    min-width: 60px;
+    padding-top: 0.2rem;
+  }
+
+  .play-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--crimson);
+    margin-bottom: 0.2rem;
+  }
+
+  .play-name-si {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+
+  .play-desc {
+    font-family: 'Lora', serif;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    line-height: 1.9;
+    margin-bottom: 0.8rem;
+  }
+
+  .play-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .play-tags span {
+    font-family: 'Lora', serif;
+    font-size: 0.72rem;
+    padding: 3px 10px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  /* ===== ARTISTS ===== */
+  .artists-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+
+  .artist-card {
+    background: var(--warm-bg);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    border-radius: 2px;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .artist-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--crimson);
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .artist-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.2rem;
+  }
+
+  .artist-role {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.78rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .artist-bio {
+    font-family: 'Lora', serif;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+
+  /* ===== VENUES ===== */
+  .venues-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+
+  .venue-card {
+    background: var(--parchment);
+    border: 1px solid var(--border);
+    border-bottom: 3px solid var(--crimson);
+    padding: 1.5rem 1.25rem;
+    border-radius: 2px;
+  }
+
+  .venue-icon { font-size: 1.8rem; margin-bottom: 0.7rem; }
+
+  .venue-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.2rem;
+  }
+
+  .venue-loc {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.78rem;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+
+  .venue-desc {
+    font-family: 'Lora', serif;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+
+  /* ===== QUOTE ===== */
+  .big-quote {
+    background: var(--deep);
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+
+  .big-quote blockquote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    color: var(--gold-light);
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+
+  .big-quote cite {
+    display: block;
+    margin-top: 1.5rem;
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: rgba(200,146,42,0.7);
+    letter-spacing: 0.05em;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--ink);
+    color: rgba(245,232,202,0.7);
+    text-align: center;
+    padding: 2.5rem;
+    font-family: 'Lora', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+  }
+
+  footer strong { color: var(--gold); font-weight: 600; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 600px) {
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+    .step { flex-direction: column; gap: 0.8rem; }
+    .info-table { font-size: 0.85rem; }
+    .info-table th, .info-table td { padding: 0.6rem 0.8rem; }
+    .photo-grid { grid-template-columns: repeat(2, 1fr); }
+    .photo-card.large { grid-column: span 2; aspect-ratio: 16/9; }
+    .play-item { flex-direction: column; gap: 0.5rem; }
+    .play-number { font-size: 1.5rem; min-width: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-ornament"></div>
+
+  <div class="puppet-silhouette">
+    <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <line x1="30" y1="10" x2="60" y2="45" stroke="#C8922A" stroke-width="1.5" opacity="0.7"/>
+      <line x1="90" y1="10" x2="60" y2="45" stroke="#C8922A" stroke-width="1.5" opacity="0.7"/>
+      <line x1="60" y1="10" x2="60" y2="60" stroke="#C8922A" stroke-width="1.5" opacity="0.7"/>
+      <line x1="40" y1="10" x2="35" y2="90" stroke="#C8922A" stroke-width="1.5" opacity="0.7"/>
+      <line x1="80" y1="10" x2="85" y2="90" stroke="#C8922A" stroke-width="1.5" opacity="0.7"/>
+      <rect x="15" y="5" width="90" height="8" rx="4" fill="#C8922A" opacity="0.9"/>
+      <circle cx="60" cy="52" r="18" fill="#F0C96A"/>
+      <circle cx="54" cy="49" r="2.5" fill="#8B1A1A"/>
+      <circle cx="66" cy="49" r="2.5" fill="#8B1A1A"/>
+      <path d="M52 58 Q60 64 68 58" stroke="#8B1A1A" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      <path d="M42 38 L45 30 L50 36 L55 26 L60 34 L65 26 L70 36 L75 30 L78 38 Z" fill="#C8922A"/>
+      <circle cx="60" cy="26" r="4" fill="#8B1A1A"/>
+      <rect x="42" y="70" width="36" height="44" rx="4" fill="#8B1A1A"/>
+      <circle cx="60" cy="85" r="5" fill="#C8922A" opacity="0.8"/>
+      <circle cx="52" cy="82" r="3" fill="#F0C96A" opacity="0.6"/>
+      <circle cx="68" cy="82" r="3" fill="#F0C96A" opacity="0.6"/>
+      <rect x="22" y="72" width="20" height="10" rx="5" fill="#F0C96A" transform="rotate(-20, 32, 77)"/>
+      <rect x="78" y="72" width="20" height="10" rx="5" fill="#F0C96A" transform="rotate(20, 88, 77)"/>
+      <rect x="45" y="112" width="12" height="32" rx="6" fill="#F0C96A"/>
+      <rect x="63" y="112" width="12" height="32" rx="6" fill="#F0C96A"/>
+      <ellipse cx="51" cy="144" rx="9" ry="5" fill="#C8922A"/>
+      <ellipse cx="69" cy="144" rx="9" ry="5" fill="#C8922A"/>
+    </svg>
+  </div>
+
+  <h1 class="hero-title">Rukada</h1>
+  <p class="hero-subtitle">The Ancient Puppet Theatre of Sri Lanka</p>
+
+  <div class="hero-divider"></div>
+
+  <p class="hero-intro">
+    Born from the deep wells of Sri Lankan culture, Rukada is a magnificent art form of string puppet theatre — a celebrated heritage that has captivated audiences from royal courts to village communities for over three centuries.
+  </p>
+
+  <div class="scroll-hint">
+    <span>Scroll to explore</span>
+    <svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M1 1l7 7 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+  </div>
+</header>
+
+
+<!-- HISTORY -->
+<section>
+  <div class="container">
+    <p class="section-label">History</p>
+    <h2 class="section-title">The History of Rukada</h2>
+    <div class="section-line"></div>
+
+    <div class="prose">
+      <p>
+        The history of Sri Lanka's puppet art stretches back more than two thousand years. Deeply intertwined with Jataka tales and Ramayana stories, there are several beliefs about the origins of this art form. According to popular tradition, Sri Lanka's Rukada tradition was introduced by artists who arrived from the southern coast of India, blending seamlessly with the local Nadagama folk opera tradition.
+      </p>
+      <p>
+        Rukada is profoundly connected to Sri Lankan culture, religion, and indigenous literature. Historically, the regions of Kandy, Degalldoruwa, and Gampola were recognised as powerful centres of puppet artistry. Today, the southern coastal towns of Ambalangoda, Balapitiya, and Mirissa are considered the living heartland of the tradition.
+      </p>
+
+      <div class="highlight-text">
+        "Rukada puppet theatre tells stories of life — it is an art that brings wooden figures to life through the magic of strings."
+      </div>
+
+      <p>
+        During the 18th and 19th centuries, Rukada was one of the most popular forms of entertainment among Sri Lankans. Puppet performances drew crowds at village halls, processions, and festivals. By the mid-20th century, the art faced a slow decline, but dedicated cultural institutions and artist families have since worked tirelessly to revive and preserve it for future generations.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- TYPES -->
+<section style="background: var(--parchment);">
+  <div class="container">
+    <p class="section-label">Types</p>
+    <h2 class="section-title">Types of Puppets</h2>
+    <div class="section-line"></div>
+
+    <div class="types-grid">
+      <div class="type-card">
+        <span class="type-icon">🧵</span>
+        <p class="type-name">String Puppets</p>
+        <p class="type-name-si">නූල් රූකඩ · Nool Rukada</p>
+        <p class="type-desc">The most popular form of puppet in Sri Lanka. These marionettes — crafted from wood, fabric, and natural materials — are operated from above by a skilled puppeteer (manipulator) using a network of fine strings attached to each limb and joint.</p>
+      </div>
+
+      <div class="type-card">
+        <span class="type-icon">✋</span>
+        <p class="type-name">Hand / Glove Puppets</p>
+        <p class="type-name-si">අත් රූකඩ · Ath Rukada</p>
+        <p class="type-desc">The performer inserts their hand directly inside the puppet to bring it to life. Typically constructed from fabric with a wooden head, these puppets are popular for narrating local folk tales in an intimate, expressive style.</p>
+      </div>
+
+      <div class="type-card">
+        <span class="type-icon">🪄</span>
+        <p class="type-name">Shadow Puppets</p>
+        <p class="type-name-si">සෙවනැලි රූකඩ · Sevaneli Rukada</p>
+        <p class="type-desc">Using a light source and a white screen, two-dimensional silhouette figures are projected to create dramatic narratives. This style carries influences from the South Indian Tholu Bommalata shadow puppet tradition, adapted uniquely to Sri Lankan themes.</p>
+      </div>
+
+      <div class="type-card">
+        <span class="type-icon">🪆</span>
+        <p class="type-name">Rod / Body Puppets</p>
+        <p class="type-name-si">ශරීර රූකඩ · Riti Rukada</p>
+        <p class="type-desc">Operated using rods or the performer's own body movements, these puppets are closely linked to Sri Lanka's rich traditions of folk performance and historical dramatic storytelling.</p>
+      </div>
+
+      <div class="type-card">
+        <span class="type-icon">☝️</span>
+        <p class="type-name">Finger Puppets</p>
+        <p class="type-name-si">ඇඟිලි රූකඩ · Angili Rukada</p>
+        <p class="type-desc">Tiny puppets worn directly on the fingertips, used for intimate storytelling, children's performances, and educational settings. A delightful and accessible form of the art that introduces young audiences to Rukada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- MAKING PROCESS -->
+<section>
+  <div class="container">
+    <p class="section-label">Craft</p>
+    <h2 class="section-title">How a Rukada Puppet is Made</h2>
+    <div class="section-line"></div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Wood Selection & Carving</h3>
+          <p>Traditionally, Kaduru, Ginidha, or Del wood is selected for its lightness and workability. The craftsman carefully carves each component of the puppet — the head, torso, arms, and legs — by hand, sometimes using a lathe for precision and symmetry.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Sanding, Priming & Painting</h3>
+          <p>The carved wood is smoothed and primed, then painted using natural dyes and craft colours. Each character receives a distinctive painted face — expressive eyes, arched brows, and features that immediately signal their role in the story to the audience.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Costuming & Ornamentation</h3>
+          <p>Traditional Sri Lankan costumes — robes, jackets, and elaborate crowns — are handstitched from fine fabrics, gold thread, and decorative trimmings. The classic Kandyan royal style uses rich combinations of red, gold, and blue, reflecting the island's regal heritage.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>Stringing — The Master Skill</h3>
+          <p>Fine strings are attached to every moving part of the puppet's body and connected to an overhead control bar. The manipulator rehearses extensively to move the puppet with naturalistic, fluid grace — making the wooden figure appear truly alive on stage.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h3>Script Writing & Performance</h3>
+          <p>Rukada plays are built around scripts drawn from the Jataka tales, the Ramayana, and traditional folk stories. Puppeteers handwrite their own scripts, complete with dialogue and songs. Performers, singers, and musicians collaborate to bring the full production to life.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- TRADITIONS TABLE -->
+<section style="background: var(--parchment);">
+  <div class="container">
+    <p class="section-label">Key Facts</p>
+    <h2 class="section-title">Key Characteristics of Sri Lankan Rukada</h2>
+    <div class="section-line"></div>
+
+    <table class="info-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Materials Used</strong></td>
+          <td>Kaduru and Ginidha wood; natural dyes; silk and cotton fabrics; human hair for realistic detailing</td>
+        </tr>
+        <tr>
+          <td><strong>Puppet Height</strong></td>
+          <td>Typically 1 to 2.5 feet tall (30–75 cm); historical large-stage puppets could exceed one metre</td>
+        </tr>
+        <tr>
+          <td><strong>Main Regions</strong></td>
+          <td>Ambalangoda, Balapitiya, Mirissa (south coast); historically also Gampola and Degalldoruwa</td>
+        </tr>
+        <tr>
+          <td><strong>Popular Stories</strong></td>
+          <td>Buddhist Jataka tales, Ramayana, Ahalepola Nadagama, Nala-Damayanthi</td>
+        </tr>
+        <tr>
+          <td><strong>Musical Accompaniment</strong></td>
+          <td>Ravana Hatta (a bowed instrument), Bera drum, Sero flute, Conch shell</td>
+        </tr>
+        <tr>
+          <td><strong>Costume Style</strong></td>
+          <td>Kandyan royal and traditional folk costume; ornate crowns, robes, and jewellery</td>
+        </tr>
+        <tr>
+          <td><strong>Performing Groups</strong></td>
+          <td>Up to 10 people per troupe — 5 puppeteers plus musicians and singers; knowledge passed through family lineages (Gamwari)</td>
+        </tr>
+        <tr>
+          <td><strong>UNESCO Recognition</strong></td>
+          <td>Inscribed on the UNESCO Intangible Cultural Heritage of Humanity list in 2018</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<!-- PHOTO GALLERY -->
+<section>
+  <div class="container">
+    <p class="section-label">Photo Gallery</p>
+    <h2 class="section-title">Rukada in Images</h2>
+    <div class="section-line"></div>
+
+    <div class="photo-grid">
+      <div class="photo-card large">
+        <img src="https://natlib.lk/images/rukada/rukada1.jpg"
+             onerror="this.parentElement.classList.add('img-fallback')"
+             alt="Traditional Sri Lanka Rukada string puppets">
+        <div class="photo-caption">
+          <span class="photo-title-main">Traditional String Puppets</span>
+          <span class="photo-title-sub">National Library of Sri Lanka Collection</span>
+        </div>
+      </div>
+
+      <div class="photo-card">
+        <img src="https://ich.unesco.org/img/photo/thumb/06827-BIG.jpg"
+             onerror="this.parentElement.classList.add('img-fallback')"
+             alt="Rukada Natya UNESCO performance">
+        <div class="photo-caption">
+          <span class="photo-title-main">UNESCO Inscribed Rukada Natya</span>
+          <span class="photo-title-sub">Intangible Heritage · 2018</span>
+        </div>
+      </div>
+
+      <div class="photo-card">
+        <img src="https://ich.unesco.org/img/photo/thumb/06829-BIG.jpg"
+             onerror="this.parentElement.classList.add('img-fallback')"
+             alt="Rukada puppeteer at work">
+        <div class="photo-caption">
+          <span class="photo-title-main">Puppeteer at Work</span>
+          <span class="photo-title-sub">Gamwari Lineage Performer</span>
+        </div>
+      </div>
+
+      <div class="photo-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Marionette_Sri_Lanka.jpg/640px-Marionette_Sri_Lanka.jpg"
+             onerror="this.parentElement.classList.add('img-fallback')"
+             alt="Sri Lanka marionette puppet Colombo Museum">
+        <div class="photo-caption">
+          <span class="photo-title-main">Historic Wooden Puppet</span>
+          <span class="photo-title-sub">Colombo National Museum Collection</span>
+        </div>
+      </div>
+
+      <div class="photo-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Rukada_Sri_Lanka_puppet.jpg/640px-Rukada_Sri_Lanka_puppet.jpg"
+             onerror="this.parentElement.classList.add('img-fallback')"
+             alt="Colourful traditional Rukada puppet Sri Lanka">
+        <div class="photo-caption">
+          <span class="photo-title-main">Colourful Traditional Puppet</span>
+          <span class="photo-title-sub">Kandyan Royal Character</span>
+        </div>
+      </div>
+
+      <div class="photo-card">
+        <img src="https://disco.teak.fi/wp-content/uploads/2013/10/Rukada-3.jpg"
+             onerror="this.parentElement.classList.add('img-fallback')"
+             alt="Historic large Rukada puppet Sri Lanka">
+        <div class="photo-caption">
+          <span class="photo-title-main">Large-Scale Historic Puppet</span>
+          <span class="photo-title-sub">19th Century Style · Ambalangoda</span>
+        </div>
+      </div>
+    </div>
+
+    <p style="text-align:center; margin-top:1.5rem; font-family:'Lora',serif; font-style:italic; font-size:0.85rem; color:var(--text-muted);">
+      Images: UNESCO · National Library of Sri Lanka · Wikimedia Commons
+    </p>
+  </div>
+</section>
+
+
+<!-- PUPPET CHARACTERS -->
+<section style="background: var(--parchment);">
+  <div class="container">
+    <p class="section-label">Characters</p>
+    <h2 class="section-title">Iconic Puppet Characters</h2>
+    <div class="section-line"></div>
+
+    <div class="gallery">
+      <!-- King -->
+      <div class="gallery-item">
+        <svg class="gallery-svg" viewBox="0 0 80 110" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="32" r="16" fill="#F0C96A"/>
+          <path d="M24 22 L27 13 L32 20 L37 10 L40 19 L43 10 L48 20 L53 13 L56 22 Z" fill="#8B1A1A"/>
+          <circle cx="40" cy="12" r="4" fill="#C8922A"/>
+          <circle cx="35" cy="29" r="2" fill="#8B1A1A"/>
+          <circle cx="45" cy="29" r="2" fill="#8B1A1A"/>
+          <path d="M34 38 Q40 43 46 38" stroke="#8B1A1A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <rect x="26" y="48" width="28" height="38" rx="3" fill="#8B1A1A"/>
+          <circle cx="40" cy="62" r="5" fill="#C8922A"/>
+          <rect x="14" y="50" width="14" height="8" rx="4" fill="#F0C96A" transform="rotate(-25,21,54)"/>
+          <rect x="52" y="50" width="14" height="8" rx="4" fill="#F0C96A" transform="rotate(25,59,54)"/>
+          <rect x="30" y="84" width="9" height="24" rx="4" fill="#F0C96A"/>
+          <rect x="41" y="84" width="9" height="24" rx="4" fill="#F0C96A"/>
+          <ellipse cx="34.5" cy="108" rx="7" ry="4" fill="#C8922A"/>
+          <ellipse cx="45.5" cy="108" rx="7" ry="4" fill="#C8922A"/>
+        </svg>
+        <p class="gallery-label">The King<br><span style="font-family:Lora;font-style:italic;font-size:0.75rem;color:var(--text-muted)">රාජ චරිතය</span></p>
+      </div>
+
+      <!-- Goddess -->
+      <div class="gallery-item">
+        <svg class="gallery-svg" viewBox="0 0 80 110" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="30" r="16" fill="#FDEBD0"/>
+          <path d="M24 21 Q40 8 56 21" fill="#C8922A" stroke="none"/>
+          <circle cx="35" cy="27" r="2" fill="#8B1A1A"/>
+          <circle cx="45" cy="27" r="2" fill="#8B1A1A"/>
+          <ellipse cx="40" cy="28" rx="4" ry="2" fill="#F0C96A" opacity="0.6"/>
+          <path d="M34 37 Q40 41 46 37" stroke="#8B1A1A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="40" cy="62" rx="14" ry="26" fill="#4A7C59"/>
+          <ellipse cx="40" cy="54" rx="10" ry="14" fill="#6BAB7A"/>
+          <circle cx="40" cy="55" r="4" fill="#C8922A"/>
+          <rect x="12" y="52" width="15" height="7" rx="3.5" fill="#FDEBD0" transform="rotate(-30,19,55)"/>
+          <rect x="53" y="52" width="15" height="7" rx="3.5" fill="#FDEBD0" transform="rotate(30,61,55)"/>
+          <rect x="32" y="86" width="8" height="22" rx="4" fill="#FDEBD0"/>
+          <rect x="40" y="86" width="8" height="22" rx="4" fill="#FDEBD0"/>
+        </svg>
+        <p class="gallery-label">The Goddess<br><span style="font-family:Lora;font-style:italic;font-size:0.75rem;color:var(--text-muted)">දේව චරිතය</span></p>
+      </div>
+
+      <!-- Demon -->
+      <div class="gallery-item">
+        <svg class="gallery-svg" viewBox="0 0 80 110" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="32" r="17" fill="#C0392B"/>
+          <path d="M24 24 L28 14 L33 22 M56 24 L52 14 L47 22" stroke="#8B1A1A" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <ellipse cx="34" cy="29" rx="4" ry="3" fill="#2C1810"/>
+          <ellipse cx="46" cy="29" rx="4" ry="3" fill="#2C1810"/>
+          <circle cx="34" cy="29" r="1.5" fill="#F0C96A"/>
+          <circle cx="46" cy="29" r="1.5" fill="#F0C96A"/>
+          <path d="M33 40 L36 36 L40 40 L44 36 L47 40" stroke="#F0C96A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <rect x="26" y="49" width="28" height="38" rx="3" fill="#2C1810"/>
+          <circle cx="40" cy="65" r="5" fill="#C0392B"/>
+          <rect x="13" y="51" width="14" height="8" rx="4" fill="#C0392B" transform="rotate(-20,20,55)"/>
+          <rect x="53" y="51" width="14" height="8" rx="4" fill="#C0392B" transform="rotate(20,60,55)"/>
+          <rect x="30" y="85" width="9" height="24" rx="4" fill="#8B4513"/>
+          <rect x="41" y="85" width="9" height="24" rx="4" fill="#8B4513"/>
+          <ellipse cx="34.5" cy="109" rx="7" ry="4" fill="#2C1810"/>
+          <ellipse cx="45.5" cy="109" rx="7" ry="4" fill="#2C1810"/>
+        </svg>
+        <p class="gallery-label">The Demon<br><span style="font-family:Lora;font-style:italic;font-size:0.75rem;color:var(--text-muted)">යක්ෂ චරිතය</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FAMOUS PLAYS -->
+<section>
+  <div class="container">
+    <p class="section-label">Famous Plays</p>
+    <h2 class="section-title">Iconic Rukada Productions</h2>
+    <div class="section-line"></div>
+
+    <div class="plays-list">
+
+      <div class="play-item">
+        <div class="play-number">01</div>
+        <div class="play-info">
+          <h3 class="play-name">Ahalepola Nadagama</h3>
+          <p class="play-name-si">අහලේපොල නාඩගම</p>
+          <p class="play-desc">The greatest production in Sri Lankan puppet theatre history. Written by Pilippu Singho in 1870, this play dramatises the tragic fate of the noble Ahalepola family during the conflict between local Kandyan rulers and British colonisers. It stirred powerful feelings of national identity among audiences during the colonial era. In the 1880s, master puppeteer Podi Sirina Gurunnanse performed this play — using a cast of 47 puppets — before the Duke of Edinburgh, earning a gold medal and a prize of five hundred rupees.</p>
+          <div class="play-tags"><span>Historical</span><span>19th Century</span><span>National Pride</span></div>
+        </div>
+      </div>
+
+      <div class="play-item">
+        <div class="play-number">02</div>
+        <div class="play-info">
+          <h3 class="play-name">Nala Damayanthi</h3>
+          <p class="play-name-si">නල දමයන්ති</p>
+          <p class="play-desc">A beloved love story drawn from the Mahabharata. The tale of King Nala and Princess Damayanthi — their separation through a rigged game of dice, their years of grief, and their ultimate reunion — has captivated Sri Lankan audiences for generations. It remains one of the most performed stories in the Rukada repertoire.</p>
+          <div class="play-tags"><span>Romance</span><span>Mahabharata</span><span>Classical</span></div>
+        </div>
+      </div>
+
+      <div class="play-item">
+        <div class="play-number">03</div>
+        <div class="play-info">
+          <h3 class="play-name">Buddhist Jataka Stories</h3>
+          <p class="play-name-si">ජාතක කතා</p>
+          <p class="play-desc">Tales of the Buddha's previous lives form the very heart of the Rukada tradition. Stories such as the Vessamtara Jataka, the Kusa Jataka, and various animal Jataka tales were the vehicle through which puppet troupes communicated moral and spiritual values to village communities, making dharma accessible and entertaining for all ages.</p>
+          <div class="play-tags"><span>Buddhist</span><span>Moral Tales</span><span>Folk Heritage</span></div>
+        </div>
+      </div>
+
+      <div class="play-item">
+        <div class="play-number">04</div>
+        <div class="play-info">
+          <h3 class="play-name">Ramavatara (Ramayana)</h3>
+          <p class="play-name-si">රාමාවතාරය</p>
+          <p class="play-desc">The epic story of Rama, Sita, and Hanuman is powerfully staged in the Rukada tradition. Battle scenes, Sita's captivity, and Hanuman's heroic exploits are crowd favourites. Sri Lankan productions give particular attention to the character of Ravana — the demon-king of Lanka — bringing a uniquely local perspective to this pan-Asian epic.</p>
+          <div class="play-tags"><span>Ramayana</span><span>Epic</span><span>Royal Drama</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- FAMOUS PUPPETEERS -->
+<section style="background: var(--parchment);">
+  <div class="container">
+    <p class="section-label">Puppeteers</p>
+    <h2 class="section-title">Notable Rukada Masters</h2>
+    <div class="section-line"></div>
+
+    <div class="artists-grid">
+      <div class="artist-card">
+        <div class="artist-avatar">PS</div>
+        <div class="artist-info">
+          <h3>Podi Sirina Gurunnanse</h3>
+          <p class="artist-role">19th Century · Ambalangoda</p>
+          <p class="artist-bio">The legendary master of Ambalangoda puppetry. In the 1880s, he performed before the Duke of Edinburgh — Queen Victoria's son — with a spectacular cast of 47 puppets, earning a gold medal and a cash prize of 500 rupees from the royal visitor.</p>
+        </div>
+      </div>
+
+      <div class="artist-card">
+        <div class="artist-avatar">SB</div>
+        <div class="artist-info">
+          <h3>Surathan Baalaya</h3>
+          <p class="artist-role">Pioneer · Early Tradition</p>
+          <p class="artist-bio">"Surathan Baalaya" and "Podineeris Gurunnanse" are recognised as among the earliest pioneers of Sri Lankan puppetry, whose craft and dedication helped establish the foundations of the Rukada tradition as we know it today.</p>
+        </div>
+      </div>
+
+      <div class="artist-card">
+        <div class="artist-avatar">PG</div>
+        <div class="artist-info">
+          <h3>Premin Ganvari</h3>
+          <p class="artist-role">21st Century · Contemporary Master</p>
+          <p class="artist-bio">A celebrated contemporary puppeteer, featured in the Goethe-Institut funded production "Re-capturing Premin" at the Jaffna Festival in 2012, bringing traditional Rukada to new audiences and festival stages across the country.</p>
+        </div>
+      </div>
+
+      <div class="artist-card">
+        <div class="artist-avatar">SD</div>
+        <div class="artist-info">
+          <h3>Sulochana Dissanayake</h3>
+          <p class="artist-role">Power of Play Company</p>
+          <p class="artist-bio">An innovative contemporary artist who collaborated with Indonesian Wayang Golek master Batara Sena to create "Rukada Golek" — a groundbreaking intercultural production blending Sundanese gamelan with traditional Sri Lankan drumming, sponsored by the Indonesian Embassy in Colombo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- WHERE TO SEE -->
+<section>
+  <div class="container">
+    <p class="section-label">Visit</p>
+    <h2 class="section-title">Where to Experience Rukada</h2>
+    <div class="section-line"></div>
+
+    <div class="venues-grid">
+      <div class="venue-card">
+        <div class="venue-icon">🏛️</div>
+        <h3>Puppet Art Museum</h3>
+        <p class="venue-loc">Dehiwala, Colombo</p>
+        <p class="venue-desc">Sri Lanka's dedicated national museum for Rukada, housing a rich collection of historic puppets, craft tools, costumes, and exhibitions tracing the full history of Sri Lankan puppet theatre.</p>
+      </div>
+
+      <div class="venue-card">
+        <div class="venue-icon">🎭</div>
+        <h3>Puppeteers of Lanka</h3>
+        <p class="venue-loc">Ambalangoda, Southern Province</p>
+        <p class="venue-desc">A living centre for traditional puppetry, offering live performances, craft demonstrations, and the chance to watch puppets being made by hand by master craftsmen and their families.</p>
+      </div>
+
+      <div class="venue-card">
+        <div class="venue-icon">🎪</div>
+        <h3>National Museum of Sri Lanka</h3>
+        <p class="venue-loc">Colombo 07</p>
+        <p class="venue-desc">Houses important historical Rukada exhibits alongside Kandyan regalia, traditional masks, and a broad collection of Sri Lankan folk arts and crafts spanning centuries of cultural history.</p>
+      </div>
+
+      <div class="venue-card">
+        <div class="venue-icon">🌊</div>
+        <h3>Ariyapala Mask Museum</h3>
+        <p class="venue-loc">Ambalangoda</p>
+        <p class="venue-desc">A fascinating museum combining the twin heritage arts of Ambalangoda — Rukada puppetry and traditional mask-making — including the famous Kolam, Raksha, and Sanni mask traditions alongside puppet displays.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- QUOTE -->
+<div class="big-quote">
+  <blockquote>
+    "The strings of a Rukada puppet are not mere threads — they are the threads of life itself, reaching out to touch the hearts of those who watch."
+    <cite>— Sri Lankan Puppet Theatre Tradition</cite>
+  </blockquote>
+</div>
+
+
+<!-- PRESERVATION -->
+<section>
+  <div class="container">
+    <p class="section-label">Preservation</p>
+    <h2 class="section-title">Keeping the Art Alive</h2>
+    <div class="section-line"></div>
+
+    <div class="prose">
+      <p>
+        In the 21st century, Sri Lankan Rukada has attracted both national and international attention. The <strong>National Puppet Theatre</strong>, affiliated with the University of Colombo, plays an active role in training new performers and staging regular productions to build fresh audiences for this ancient art.
+      </p>
+      <p>
+        In <strong>2018, UNESCO inscribed Rukada Natya</strong> on its prestigious List of Intangible Cultural Heritage of Humanity, recognising its outstanding value as a living tradition. Through the international puppetry union UNIMA (Union Internationale de la Marionnette), Sri Lankan puppeteers are now connected with the global puppet arts community.
+      </p>
+      <p>
+        Despite ongoing challenges — including the loss of permanent performance venues, economic pressures on traditional artists, and competition from modern entertainment — the art of Rukada continues its long, resilient journey. It remains one of Sri Lanka's most treasured folk art traditions: one to be learned, protected, and deeply loved.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <p>
+    <strong>Rukada — The Traditional Puppet Theatre of Sri Lanka</strong><br>
+    <span style="opacity:0.6; font-size:0.8rem; margin-top:0.4rem; display:block;">
+      Sri Lanka's ancient living heritage · UNESCO Intangible Cultural Heritage 2018
+    </span>
+  </p>
+</footer>
+
+</body>
+</html>
